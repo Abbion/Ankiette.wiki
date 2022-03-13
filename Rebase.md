@@ -5,3 +5,12 @@ Gdy ktoś z zespołu poprosi o rebase oznacza to prośbę o zmianę brancha star
 3. Pobrać najnowszego developa `$ git pull`,
 4. Wrócić z powrotem na naszego brancha,
 5. Wpisać komendę $ git rebase <develop>
+
+Jeśli wszystko pójdzie dobrze rebase wykona się bez zająknięcia. Jeśli jednak wyskoczą komunikaty `conflict` to trzeba je rozwiązać. Najlepszym programem do rozwiązywania takich konfliktów jest visual studio, który zaznacza i pokazuje operacje konfliktów.<br/><br/>
+
+#### Kiedy powstaje konflikt?<br/>
+Konflikt powstaje gdy użyjemy bazy A z linią kodu B, ktoś zmieni linię B, ta zmiana zostanie wprowadzona do developa. Następnie my dokonamy zmiany tej samej linii B na starej wersji developa. Teraz podczas rebase program się nas zapyta, która linia B jest tą właściwą. Czy ta z nowego developa, nasza, a może jakaś kombinacja obu.<br/>
+
+Po naprawieniu wszystkich konfliktów z danego etapu(a może ich być wiele) wpisujemy komendę.
+
+`$ git reabse --continue`
