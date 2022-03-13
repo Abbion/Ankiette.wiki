@@ -6,6 +6,7 @@ Gdy ktoś z zespołu poprosi o rebase oznacza to prośbę o zmianę brancha star
 4. Wrócić z powrotem na naszego brancha,
 5. Wpisać komendę $ git rebase <develop>
 
+### Możliwe konflikty<br/>
 Jeśli wszystko pójdzie dobrze rebase wykona się bez zająknięcia. Jeśli jednak wyskoczą komunikaty `conflict` to trzeba je rozwiązać. Najlepszym programem do rozwiązywania takich konfliktów jest visual studio, który zaznacza i pokazuje operacje konfliktów.<br/><br/>
 
 #### Kiedy powstaje konflikt?<br/>
