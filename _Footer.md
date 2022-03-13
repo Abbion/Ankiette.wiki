@@ -1,4 +1,4 @@
-### Nazewnictwo<br/>
+### Nazewnictwo dla branch'ów<br/>
 private/[imie]/[nazwa taska]<br/>
 np. private/amadeusz/dodanieCzcionek
 
