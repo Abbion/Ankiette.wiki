@@ -1,4 +1,4 @@
-Welcome to the Ankiette wiki!<br/><br/>
+Welcome to the Ankiette wiki!<br/>
 
 1. [Ustawienie gita](https://github.com/Abbion/Ankiette/wiki/Ustawienie-gita)
 2. [Branch](https://github.com/Abbion/Ankiette/wiki/Branch)
