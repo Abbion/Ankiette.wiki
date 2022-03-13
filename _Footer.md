@@ -2,7 +2,7 @@
 
 private/[imie]/[nazwa taska]
 
-np. private/amadeusz/dodanieCzcionek
+np. private/amadeusz/dodanieCzcionek <br/>
 
 ### Tworzenie branch'y w konsoli
 
