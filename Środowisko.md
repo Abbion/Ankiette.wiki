@@ -1,5 +1,3 @@
-# Praca ze środowiskiem deweloperskim
-
 ### Prerequirements
 * Docker installed
 * docker-compose installed
@@ -19,6 +17,10 @@ Zalecane jest korzystanie z Ubuntu 20.04. Jeśli korzystasz z WSL trzeba sklonow
 W WSL polecenia `docker-compose` należy wykonywać z uprawnieniami roota: `sudo docker-compose build/up`. W przeciwnym wypadku mogą wystąpić problemy z budowaniem kontenerów.
 
 Aby edytować kod źródłowy np. za pomocą VSC z poziomu systemu plików WSL należy wykonać polecenie `$ code .` w katalogu głównym projektu. Wówczas uruchomi się Visual Studio Code z poziomu WSL.
+
+Ważne, żeby np. w VSC pojawiło się coś takiego:
+
+![Przechwytywanie](https://user-images.githubusercontent.com/77672649/160242749-5258d9d3-f7d9-4a38-81ee-d7212a7a03ce.JPG)
 
 W tym przypadku wszystkie polecenia wykonujemy z poziomu systemu plików WSL.
 
