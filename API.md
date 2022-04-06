@@ -54,7 +54,7 @@ Tutaj dokumentujemy przygotowane endpointy API.
     ````
     `STATUS_CODE: 404`
 
-* **RESPONSE** on failure - empty or no JSON body sent.
+* **RESPONSE** on failure - empty JSON, no JSON body sent or bad request type.
     ```json
     "Bad request"
     ````
@@ -66,7 +66,7 @@ Tutaj dokumentujemy przygotowane endpointy API.
     ````
     `STATUS_CODE: 500`
 
-### `PUT /recoverAccount`
+### `POST /recoverAccount`
 * **REQUEST**
     ```json
     {
@@ -88,7 +88,7 @@ Tutaj dokumentujemy przygotowane endpointy API.
     ````
     `STATUS_CODE: 404`
 
-* **RESPONSE** on failure - empty or no JSON body sent.
+* **RESPONSE** on failure - empty JSON, no JSON body sent or bad request type.
     ```json
     "Bad request"
     ````
