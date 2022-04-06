@@ -6,7 +6,7 @@ Tutaj dokumentujemy przygotowane endpointy API.
     ```json
     "Dziaa"
     ```
-    `EXIT_CODE: 200`
+    `STATUS_CODE: 200`
 
 ### `POST /login`
 * **REQUEST**
@@ -26,10 +26,10 @@ Tutaj dokumentujemy przygotowane endpointy API.
         "picture": "http://localhost:8080/public/img/profiles/default_picture.png"
     }
     ```
-    `EXIT_CODE: 200`
+    `STATUS_CODE: 200`
 
 * **RESPONSE** on failure - User not found or wrong password.
     ```json
     "Wrong email or password"
     ````
-    `EXIT_CODE: 404`
+    `STATUS_CODE: 404`
