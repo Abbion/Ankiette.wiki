@@ -141,3 +141,9 @@ Tutaj dokumentujemy przygotowane endpointy API.
     "Password too short"
     ````
     `STATUS_CODE: 400`
+
+
+* **Przykładowe dodanie usera.**
+
+![275793147_354090973341824_2404746974410104060_n](https://user-images.githubusercontent.com/79663818/163289354-66809520-aa55-4cd8-9424-38629717bbf1.png)
+
