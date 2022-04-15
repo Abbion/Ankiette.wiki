@@ -171,3 +171,70 @@ This endpoint is used to get all user details using it's email.
     "User not found"
     ````
     `STATUS_CODE: 404`
+
+### `POST /setUserDetails`
+Zmienia dane użytkownika tj. imię i nazwisko, ale może również zmienić hasło.
+Kiedy użytkownik chce zmienić swoje dane, przechodzi do widoku `Account`. Pola formularza tj. imię i nazwisko są domyślnie uzupełnione aktualnymi danymi. Jeśli użytkownik chce je zmienić, podaje nowe dane i klika przycisk `Confirm changes`. Aby zmiany zostały zapisane, użytkownik musi podać hasło. Użytkownik może również ustawić nowe hasło. Wówczas uzupełnia również inputy dotyczące nowego hasła. Walidacja, czy `New password` i `Confirm new password` są zgodne odbywa się po stronie frontendu.
+
+* **REQUEST** - minimalny request. Zmienia tylko imię i nazwisko użytkownika. 
+    ```json
+    {
+        "email": "mail@mail.com",
+        "password": "tajnehaslo",
+        "name": "Jan",
+        "surname": "Kowalski"
+    }
+    ```
+
+* **REQUEST** - zmienia również hasło użytkownika. 
+    ```json
+    {
+        "email": "mail@mail.com",
+        "password": "tajnehaslo",
+        "name": "Jan",
+        "surname": "Kowalski",
+        "new_password" : "noweTajneHaslo"
+    }
+    ```
+* **RESPONSE** on success - User's details or password changed. Returns new user's data.
+    ```json
+    {
+        "email": "mail@mail.com",
+        "name": "Jan",
+        "surname": "Kowalski",
+        "picture": "http://localhost:8080/public/img/profiles/default_picture.png"
+    }
+    ```
+    `STATUS_CODE: 200`
+
+* **RESPONSE** on failure - Bad request. Empty or wrong request JSON fields.
+    ```json
+    "Bad request"
+    ````
+    `STATUS_CODE: 404`
+
+* **RESPONSE** on failure - Wrong email or password. E.g. when user provides wrong password.
+    ```json
+    "Wrong email or password"
+    ````
+    `STATUS_CODE: 400`
+
+* **RESPONSE** on failure - Wrong name or surname. Name or surname contains inappropriate characters.
+    ```json
+    "Wrong name or surname"
+    ````
+    `STATUS_CODE: 400`
+
+* **RESPONSE** on failure - New password is too short. At least 8 chars.
+    ```json
+    "Password too short"
+    ````
+    `STATUS_CODE: 400`
+
+* **RESPONSE** on failure - user not found.
+    ```json
+    "User not found"
+    ````
+    `STATUS_CODE: 400`
+
+
