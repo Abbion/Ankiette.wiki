@@ -147,3 +147,27 @@ Tutaj dokumentujemy przygotowane endpointy API.
 
 ![275793147_354090973341824_2404746974410104060_n](https://user-images.githubusercontent.com/79663818/163289354-66809520-aa55-4cd8-9424-38629717bbf1.png)
 
+### `GET /getUserDetails`
+This endpoint is used to get all user details using it's email.
+* **REQUEST**
+    ```json
+    {
+        "email" : "mail@mail.com"
+    }
+    ```
+* **RESPONSE** on success
+    ```json
+    {
+        "email": "mail@mail.com",
+        "name": "Jan",
+        "surname": "Kowalski",
+        "picture": "http://localhost:8080/public/img/profiles/default_picture.png"
+    }
+    ```
+    `STATUS_CODE: 200`
+
+* **RESPONSE** on failure - User not found.
+    ```json
+    "User not found"
+    ````
+    `STATUS_CODE: 404`
