@@ -237,4 +237,47 @@ Kiedy użytkownik chce zmienić swoje dane, przechodzi do widoku `Account`. Pola
     ````
     `STATUS_CODE: 400`
 
+### `POST /setProfilePicture`
+Umożliwia dodanie zdjęcia profilowego dla użytkownika.
 
+**Uwaga!** Request musi być wysyłany jako `multipart/form-data`, a nie raw JSON. Nie wiem jak sprawa wygląda w react, albo w tej bibliotece Axios, ale zwykłe wysyłanie formularzy z html o typie `multipart/form-data` na `action=localhost:8080/setProfilePicture` powinno zadziałać. Atrybut **name** inputa ze zdjęciem musi mieć wartość *picture* tak jak poniżej:
+    
+    <input type="file" name="picture">
+    
+Najprawdopodobniej to i tak będzie załatwiane jakimiś labelkami. Myślałem, żeby użytkownik po kliknięciu w swoje zdjęcie w widoku `Account` miał możliwość uploadowania nowego zdjęcia profilowego.
+
+**Uwaga!!** Konieczne jest również wysłanie emaila użytkownika metodą POST. Najlepiej to zrobić ukrytym inputem o defaultowej wartości, którą jest adres email użytkownika. Wymagane w celu werfyfikacji, jakiemu użytkownikowi dodajemy zdjęcie profilowe.
+
+Poniżej scrrenshot z request wykonanego przez postmana.
+![Zrzut ekranu z 2022-04-15 22-56-12](https://user-images.githubusercontent.com/77672649/163631194-bf079258-8365-4773-8fa0-6a4e95177019.png)
+
+
+* **RESPONSE** on success - new user's data with new profile picture path.
+    ```json
+    {
+        "email": "jan.kowalski@ankiette.com",
+        "name": "Jan",
+        "surname": "Kowalski",
+        "picture": "http://localhost:8080/public/img/profiles/picture_6259ddf079f4f.jpeg"
+    }
+    ````
+    `STATUS_CODE: 200`
+
+
+* **RESPONSE** on failure - user not found.
+    ```json
+    "User not found"
+    ````
+    `STATUS_CODE: 400`
+
+* **RESPONSE** on failure - file too large.
+    ```json
+    "File too large"
+    ````
+    `STATUS_CODE: 400`
+
+* **RESPONSE** on failure - file type not supported - only `jpeg` and `png`.
+    ```json
+    "File type not supported"
+    ````
+    `STATUS_CODE: 400`
