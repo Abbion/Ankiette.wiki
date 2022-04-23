@@ -281,3 +281,40 @@ Poniżej scrrenshot z request wykonanego przez postmana.
     "File type not supported"
     ````
     `STATUS_CODE: 400`
+
+### `POST /addForm`
+* **REQUEST**
+    ```json
+    {
+        "email" : "ankiette22@gmail.com",
+        "title" : "Super ankieta",
+        "startDate" : "22-06-2022 12:00:00",
+        "endDate" : "22-07-2022 12:00:00"
+    }
+    ```
+
+* **RESPONSE** on success - form created.
+    ```json
+    {
+        "code": "5enq3gHM"
+    }
+    ```
+    `STATUS_CODE: 200`
+
+* **RESPONSE** on failure - empty JSON, sent no JSON body or bad request type.
+    ```json
+    "Bad request"
+    ````
+    `STATUS_CODE: 400`
+
+* **RESPONSE** on failure - no user with such email.
+    ```json
+    "User does not exist"
+    ````
+    `STATUS_CODE: 404`
+
+* **RESPONSE** on failure - wrong start or end dates: either startDate or endDate is prior to current time or endDate is prior to startDate.
+    ```json
+    "Email could not be send."
+    ````
+    `STATUS_CODE: 400`
