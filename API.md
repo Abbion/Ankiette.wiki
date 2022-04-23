@@ -318,3 +318,102 @@ Poniżej scrrenshot z request wykonanego przez postmana.
     "Email could not be send."
     ````
     `STATUS_CODE: 400`
+
+### `POST /addQuestions`
+* **REQUEST**
+    ```json
+    {
+        "formCode" : "mCQgm8oA",
+        "questions" : 
+        [
+            {
+                "type" : 1,
+                "body" :
+                {
+                    "content" : "Czy spotkałeś się kiedyś z przemocą w szkole?",
+                    "required" : true,
+                    "answers" : ["tak", "nie"]
+                }
+            },
+            {
+                "type" : 4,
+                "body" :
+                {
+                    "content" : "Jeśli zaznaczyłeś tak, opisz jaką formę przybrała ta przemoc.",
+                    "required" : false
+                }
+            },
+            {
+                "type" : 2,
+                "body" :
+                {
+                    "content" : "Zaznacz wszystkie miejsca, w których byłeś świadkiem przemocy.",
+                    "required" : false,
+                    "answers" : ["szkoła", "osiedle", "dom"]
+                }
+            },
+            {
+                "type" : 3,
+                "body" :
+                {
+                    "content" : "Opisz krótko jakie działania chciałbyś zobaczyć przeciw przemocy.",
+                    "required" : true
+                }
+            }
+        ]
+    }
+    ```
+
+* **RESPONSE** on success - questions added.
+    ```json
+    "Questions added"
+    ```
+    `STATUS_CODE: 200`
+
+* **RESPONSE** on failure - empty JSON, sent no JSON body or bad request type.
+    ```json
+    "Bad request"
+    ````
+    `STATUS_CODE: 400`
+
+* **RESPONSE** on failure - sent no form code.
+    ```json
+    "Empty form code"
+    ````
+    `STATUS_CODE: 400`
+
+* **RESPONSE** on failure - no form of such code.
+    ```json
+    "Form of such code does not exist"
+    ````
+    `STATUS_CODE: 404`
+
+* **RESPONSE** on failure - JSON of question in questions list is empty.
+    ```json
+    "Question not sent"
+    ````
+    `STATUS_CODE: 400`
+
+* **RESPONSE** on failure - question type or body was not sent.
+    ```json
+    "Question type or body not sent"
+    ````
+    `STATUS_CODE: 400`
+
+* **RESPONSE** on failure - question content or information about requirement of answering question was not sent.
+    ```json
+    "Question content or required checkbox not sent"
+    ````
+    `STATUS_CODE: 400`
+
+* **RESPONSE** on failure - answers were not sent with question type that requires them.
+    ```json
+    "Answers to question not sent"
+    ````
+    `STATUS_CODE: 400`
+
+* **RESPONSE** on failure - wrong question type was sent.
+    ```json
+    "Wrong question type"
+    ````
+    `STATUS_CODE: 400`
