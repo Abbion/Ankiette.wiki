@@ -417,3 +417,27 @@ Poniżej scrrenshot z request wykonanego przez postmana.
     "Wrong question type"
     ````
     `STATUS_CODE: 400`
+
+### `POST /getAllForms`
+* **REQUEST**
+    ```json
+    {
+        "email" : "ankiette22@gmail.com"
+    }
+    ```
+
+* **RESPONSE** on success - all forms returned.
+    
+    `STATUS_CODE: 200`
+
+* **RESPONSE** on failure - empty JSON, sent no JSON body or bad request type.
+    ```json
+    "Bad request"
+    ````
+    `STATUS_CODE: 400`
+
+* **RESPONSE** on failure - array of returned forms is NULL.
+    ```json
+    "No forms found for the given email address"
+    ````
+    `STATUS_CODE: 404`
