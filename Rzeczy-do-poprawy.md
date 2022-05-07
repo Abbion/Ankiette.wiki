@@ -1,0 +1,1 @@
+* powiększyć czcionkę komunikatów `Wrong email or password`.
