@@ -441,3 +441,170 @@ Poniżej scrrenshot z request wykonanego przez postmana.
     "No forms found for the given email address"
     ````
     `STATUS_CODE: 404`
+
+### `GET /getForm`
+* **REQUEST**
+    ```json
+    {
+        "code": "r6lnIbNG"
+    }
+    ```
+
+* **RESPONSE** on success - returns form with questions.
+    ```json
+    [
+        {
+            "type": 1,
+            "body": {
+                "content": "Czy spotkałeś się kiedyś z przemocą w szkole?",
+                "required": true,
+                "answers": [
+                    "tak",
+                    "nie"
+                ]
+            }
+        },
+        {
+            "type": 4,
+            "body": {
+                "content": "Jeśli zaznaczyłeś tak, opisz jaką formę przybrała ta przemoc.",
+                "required": false
+            }
+        },
+        {
+            "type": 2,
+            "body": {
+                "content": "Zaznacz wszystkie miejsca, w których byłeś świadkiem przemocy.",
+                "required": false,
+                "answers": [
+                    "szkoła",
+                    "osiedle",
+                    "dom"
+                ]
+            }
+        },
+        {
+            "type": 3,
+            "body": {
+                "content": "Opisz krótko jakie działania chciałbyś zobaczyć przeciw przemocy.",
+                "required": true
+            }
+        }
+    ]
+    ```
+    `STATUS_CODE: 200`
+
+* **RESPONSE** on failure - empty JSON, sent no JSON body or bad request type.
+    ```json
+    "Bad request"
+    ````
+    `STATUS_CODE: 400`
+
+* **RESPONSE** on failure - no form of such code.
+    ```json
+    "Form does not exist"
+    ````
+    `STATUS_CODE: 404`
+
+### `POST /addAnswers`
+* **REQUEST**
+    ```json
+    {
+        "email": "ankiette22@gmail.com", 
+        "formCode" : "r6lnIbNG",
+        "answers" : 
+        [
+            "tak",
+            "Kolega dał mi w morde :(((((((",
+            ["szkoła", "osiedle"],
+            "Kampania edukacyjna przeciw przemocy"
+        ]
+    }
+    ```
+
+There is no need to send email. In such case there will be no attendance noted, but answers will be added to database.
+
+* **RESPONSE** on success - answers added and optionally attendance noted.
+    ```json
+    "Answers noted"
+    ````
+    `STATUS_CODE: 200`
+
+* **RESPONSE** on failure - empty JSON, sent no JSON body or bad request type.
+    ```json
+    "Bad request"
+    ````
+    `STATUS_CODE: 400`
+
+* **RESPONSE** on failure - no form of such code.
+    ```json
+    "Form does not exist"
+    ````
+    `STATUS_CODE: 404`
+
+* **RESPONSE** on failure - no user of such email.    
+    ```json
+    "User not found"
+    ````
+    `STATUS_CODE: 404`
+
+### `GET /getAnswers`
+* **REQUEST**
+    ```json
+    {
+        "email": "ankiette22@gmail.com",
+        "formCode": "r6lnIbNG"
+    }
+    ```
+
+* **RESPONSE** on success - returns all answers, either counted or all text.
+    ```json
+    [
+        {
+            "type": 1,
+            "content": "Czy spotkałeś się kiedyś z przemocą w szkole?",
+            "answers": [
+                ["tak", 2],
+                ["nie", 0]
+            ]
+        },
+        {
+            "type": 4,
+            "content": "Jeśli zaznaczyłeś tak, opisz jaką formę przybrała ta przemoc.",
+            "answers": [
+                "Kolega dał mi w morde :(((((((",
+                "Kolega dał mi w morde :((((((("
+            ]
+        },
+        {
+            "type": 2,
+            "content": "Zaznacz wszystkie miejsca, w których byłeś świadkiem przemocy.",
+            "answers": [
+                ["osiedle", 2],
+                ["szkoła", 2],
+                ["dom", 0]
+            ]
+        },
+        {
+            "type": 3,
+            "content": "Opisz krótko jakie działania chciałbyś zobaczyć przeciw przemocy.",
+            "answers": [
+                "Kampania edukacyjna przeciw przemocy",
+                "Kampania edukacyjna przeciw przemocy"
+            ]
+        }
+    ]
+    ```
+    `STATUS_CODE: 200`
+
+* **RESPONSE** on failure - empty JSON, sent no JSON body or bad request type.
+    ```json
+    "Bad request"
+    ````
+    `STATUS_CODE: 400`
+
+* **RESPONSE** on failure - no form of such code or selected user is not permitted to view answers to this particular form.
+    ```json
+    "Form does not exists or user is not permitted to view results"
+    ````
+    `STATUS_CODE: 403`
