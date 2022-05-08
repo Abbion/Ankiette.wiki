@@ -34,7 +34,7 @@ Tutaj dokumentujemy przygotowane endpointy API.
     ````
     `STATUS_CODE: 404`
 
-### `GET /sendCode`
+### `POST /sendCode`
 * **REQUEST**
     ```json
     {
