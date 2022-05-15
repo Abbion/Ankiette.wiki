@@ -158,10 +158,12 @@ This endpoint is used to get all user details using it's email.
 * **RESPONSE** on success
     ```json
     {
-        "email": "mail@mail.com",
+        "email": "ankiette22@gmail.com",
         "name": "Jan",
-        "surname": "Kowalski",
-        "picture": "http://localhost:8080/public/img/profiles/default_picture.png"
+        "surname": "Nowak",
+        "picture": "http://localhost:8080/public/img/profiles/default_picture.png",
+        "created": 6,
+        "attended": 4
     }
     ```
     `STATUS_CODE: 200`
