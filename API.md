@@ -621,16 +621,19 @@ There is no need to send email. In such case there will be no attendance noted, 
     ```
 
 * **RESPONSE** on success
-
+     ```json
+    {
+        "code": "aaaaaaaa"
+    }
+     ```
     `STATUS_CODE: 200`
-
 * **RESPONSE** on failure - no form connected to the code
     ```json
     "Wrong code!"
     ````
     `STATUS_CODE: 404`
 
-* **RESPONSE** on failure - user is not an owner of form
+* **RESPONSE** on failure - user is not an owner of the form
     ```json
     "Unauthorized!"
     ````
