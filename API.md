@@ -610,3 +610,34 @@ There is no need to send email. In such case there will be no attendance noted, 
     "Form does not exists or user is not permitted to view results"
     ````
     `STATUS_CODE: 403`
+
+### `POST /removeForm`
+* **REQUEST**
+    ```json
+    {
+        "email": "ankiette22@gmail.com",
+        "formCode": "r6lnIbNG"
+    }
+    ```
+
+* **RESPONSE** on success
+
+    `STATUS_CODE: 200`
+
+* **RESPONSE** on failure - no form connected to the code
+    ```json
+    "Wrong code!"
+    ````
+    `STATUS_CODE: 404`
+
+* **RESPONSE** on failure - user is not an owner of form
+    ```json
+    "Unauthorized!"
+    ````
+    `STATUS_CODE: 401`
+
+* **RESPONSE** on failure - empty JSON, no JSON body sent or bad request type.
+    ```json
+    "Bad request"
+    ````
+    `STATUS_CODE: 400`
