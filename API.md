@@ -429,7 +429,66 @@ Poniżej scrrenshot z request wykonanego przez postmana.
     ```
 
 * **RESPONSE** on success - all forms returned.
-    
+    ```json
+    {
+        "created": [
+        {
+            "title": "Super ankieta 1",
+            "startDate": "2022-06-22 12:00:00",
+            "endDate": "2022-07-22 12:00:00",
+            "code": "bmN8MYQw",
+            "attended": 0
+        },
+        {
+            "title": "Super ankieta 5",
+            "startDate": "2022-06-22 12:00:00",
+            "endDate": "2022-07-22 12:00:00",
+            "code": "jZJwNgiG",
+            "attended": 0
+        },
+        {
+            "title": "Super ankieta 4",
+            "startDate": "2022-06-22 12:00:00",
+            "endDate": "2022-07-22 12:00:00",
+            "code": "vIJ5awvO",
+            "attended": 0
+        },
+        {
+            "title": "Super ankieta",
+            "startDate": "2022-06-22 12:00:00",
+            "endDate": "2022-07-22 12:00:00",
+            "code": "r6lnIbNG",
+            "attended": 4
+        }
+    ],
+    "attended": [
+        {
+            "title": "Super ankieta",
+            "startDate": "2022-06-22 12:00:00",
+            "endDate": "2022-07-22 12:00:00",
+            "code": "r6lnIbNG"
+        },
+        {
+            "title": "Super ankieta",
+            "startDate": "2022-06-22 12:00:00",
+            "endDate": "2022-07-22 12:00:00",
+            "code": "r6lnIbNG"
+        },
+        {
+            "title": "Super ankieta",
+            "startDate": "2022-06-22 12:00:00",
+            "endDate": "2022-07-22 12:00:00",
+            "code": "r6lnIbNG"
+        },
+        {
+            "title": "Super ankieta",
+            "startDate": "2022-06-22 12:00:00",
+            "endDate": "2022-07-22 12:00:00",
+            "code": "r6lnIbNG"
+        }
+    ]
+    }
+    ```
     `STATUS_CODE: 200`
 
 * **RESPONSE** on failure - empty JSON, sent no JSON body or bad request type.
@@ -438,9 +497,9 @@ Poniżej scrrenshot z request wykonanego przez postmana.
     ````
     `STATUS_CODE: 400`
 
-* **RESPONSE** on failure - array of returned forms is NULL.
+* **RESPONSE** on failure - there is no user of sent email in database.
     ```json
-    "No forms found for the given email address"
+    "No user of such email"
     ````
     `STATUS_CODE: 404`
 
