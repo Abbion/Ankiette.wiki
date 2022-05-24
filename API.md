@@ -513,45 +513,48 @@ Poniżej scrrenshot z request wykonanego przez postmana.
 
 * **RESPONSE** on success - returns form with questions.
     ```json
-    [
-        {
-            "type": 1,
-            "body": {
-                "content": "Czy spotkałeś się kiedyś z przemocą w szkole?",
-                "required": true,
-                "answers": [
-                    "tak",
-                    "nie"
-                ]
-            }
-        },
-        {
-            "type": 4,
-            "body": {
-                "content": "Jeśli zaznaczyłeś tak, opisz jaką formę przybrała ta przemoc.",
-                "required": false
-            }
-        },
-        {
-            "type": 2,
-            "body": {
-                "content": "Zaznacz wszystkie miejsca, w których byłeś świadkiem przemocy.",
-                "required": false,
-                "answers": [
-                    "szkoła",
-                    "osiedle",
-                    "dom"
-                ]
-            }
-        },
-        {
-            "type": 3,
-            "body": {
-                "content": "Opisz krótko jakie działania chciałbyś zobaczyć przeciw przemocy.",
+    {
+        "title": "Super ankieta", 
+        "questions": [
+            {
+                "type": 1,
+                "body": {
+                    "content": "Czy spotkałeś się kiedyś z przemocą w szkole?",
+                    "required": true,
+                    "answers": [
+                        "tak",
+                        "nie"
+                    ]
+                }
+            },
+            {
+                "type": 4,
+                "body": {
+                    "content": "Jeśli zaznaczyłeś tak, opisz jaką formę przybrała ta przemoc.",
+                    "required": false
+                }
+            },
+            {
+                "type": 2,
+                "body": {
+                    "content": "Zaznacz wszystkie miejsca, w których byłeś świadkiem przemocy.",
+                    "required": false,
+                    "answers": [
+                        "szkoła",
+                        "osiedle",
+                        "dom"
+                    ]
+                }
+            },
+            {
+                "type": 3,
+                "body": {
+                    "content": "Opisz krótko jakie działania chciałbyś zobaczyć przeciw przemocy.",
                 "required": true
+                }
             }
-        }
-    ]
+        ]
+    }
     ```
     `STATUS_CODE: 200`
 
